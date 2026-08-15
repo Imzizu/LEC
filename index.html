@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labor Time Per Use | Life Energy Purchase Calculator</title>
+  <meta name="description" content="Calculate the exact minutes of your life energy spent per use on any purchase. Make mindful, intentional spending decisions with our formula-driven cost-per-use calculator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- App Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Equitime</span>
+          <span class="brand-sub">Life Energy Calculator</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Currency Switcher -->
+        <div class="currency-selector-wrap">
+          <label for="currency-select" class="sr-only">Currency</label>
+          <select id="currency-select" class="currency-select" title="Change Currency">
+            <option value="$" selected>USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+            <option value="¥">JPY / CNY (¥)</option>
+            <option value="₹">INR (₹)</option>
+            <option value="A$">AUD (A$)</option>
+            <option value="C$">CAD (C$)</option>
+            <option value="CHF">CHF (CHF)</option>
+          </select>
+        </div>
+
+        <!-- Mode toggle (Single / Compare) -->
+        <button id="toggle-compare-btn" class="header-btn secondary-btn" title="Compare two purchases side-by-side">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="18" rx="1"></rect>
+          </svg>
+          <span class="btn-text">Compare Items</span>
+        </button>
+
+        <!-- Saved Items Count -->
+        <button id="history-drawer-toggle" class="header-btn icon-btn" title="Saved Purchases" aria-label="Open saved purchase shelf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="saved-badge-count" class="badge-count">0</span>
+        </button>
+
+        <!-- Theme Selector Dropdown -->
+        <div class="theme-selector-wrap">
+          <label for="theme-select" class="sr-only">Choose Theme</label>
+          <div class="theme-select-container">
+            <svg class="theme-dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a7 7 0 0 0 0 14v6a10 10 0 0 0 0-20z"></path>
+            </svg>
+            <select id="theme-select" class="theme-select" title="Change Theme" aria-label="Change Theme">
+              <option value="dark">🌙 Dark Obsidian</option>
+              <option value="neo-brutalism">⚡ Neo Brutalism</option>
+              <option value="light">☀️ Clean Minimal</option>
+              <option value="cyberpunk">⚡ Cyberpunk Neon</option>
+              <option value="terminal">📟 Retro Terminal</option>
+              <option value="nordic">❄️ Nordic Frost</option>
+              <option value="sunset">🌅 Synthwave Sunset</option>
+              <option value="forest">🌲 Evergreen Forest</option>
+              <option value="parchment">📜 Vintage Parchment</option>
+            </select>
+            <svg class="theme-chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero & Calculator Area -->
+  <main class="main-content container">
+    <section class="hero-section">
+      <div class="formula-pill" id="formula-badge">
+        <span class="formula-icon">📐</span>
+        <span class="formula-text">Labor Time / Use = (Life Energy Hours / Uses) × 60</span>
+      </div>
+      <h1 class="hero-title">How much of your life does this purchase cost every time you use it?</h1>
+      <p class="hero-subtitle">
+        Money is simply trading your finite hours of life energy. Measure purchases by the actual minutes of work they demand each time you enjoy them.
+      </p>
+    </section>
+
+    <!-- Quick Preset Chips -->
+    <section class="presets-section" aria-label="Example Presets">
+      <span class="presets-label">Popular Examples:</span>
+      <div class="presets-scroll" id="presets-list">
+        <button class="preset-chip" data-preset="espresso">
+          <span class="chip-emoji">☕</span>
+          <span class="chip-title">Espresso Machine</span>
+          <span class="chip-price">$650</span>
+        </button>
+        <button class="preset-chip" data-preset="smartphone">
+          <span class="chip-emoji">📱</span>
+          <span class="chip-title">Flagship Phone</span>
+          <span class="chip-price">$1,100</span>
+        </button>
+        <button class="preset-chip active" data-preset="coat">
+          <span class="chip-emoji">🧥</span>
+          <span class="chip-title">Designer Coat</span>
+          <span class="chip-price">$380</span>
+        </button>
+        <button class="preset-chip" data-preset="chair">
+          <span class="chip-emoji">🪑</span>
+          <span class="chip-title">Ergonomic Chair</span>
+          <span class="chip-price">$750</span>
+        </button>
+        <button class="preset-chip" data-preset="shoes">
+          <span class="chip-emoji">👠</span>
+          <span class="chip-title">Formal Gala Shoes</span>
+          <span class="chip-price">$220</span>
+        </button>
+        <button class="preset-chip" data-preset="headphones">
+          <span class="chip-emoji">🎧</span>
+          <span class="chip-title">ANC Headphones</span>
+          <span class="chip-price">$350</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator Wrapper -->
+    <div class="calculator-grid" id="calculator-workspace">
+      
+      <!-- Primary Card: Inputs -->
+      <div class="calc-card input-card" id="primary-input-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge">1</span>
+            <div>
+              <h2 class="card-heading" id="calc-card-title">Purchase & Earning Details</h2>
+              <p class="card-subheading">Fine-tune the item cost, your wage, and expected usage.</p>
+            </div>
+          </div>
+          <button id="reset-inputs-btn" class="text-btn" title="Reset to defaults">Reset</button>
+        </div>
+
+        <form id="calc-form" class="calc-form" onsubmit="event.preventDefault();">
+          
+          <!-- Item Name & Category -->
+          <div class="form-group item-name-group">
+            <label for="item-name" class="input-label">
+              <span>Item / Purchase Name</span>
+              <span class="label-hint">e.g. Winter Wool Coat</span>
+            </label>
+            <div class="input-control-wrap with-prefix-icon">
+              <span class="input-icon">🏷️</span>
+              <input type="text" id="item-name" class="styled-input" value="Designer Wool Coat" placeholder="What are you buying?">
+            </div>
+          </div>
+
+          <!-- Section A: Purchase Cost -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="item-price" class="input-label">
+                <span>Purchase Price (<span class="currency-symbol">$</span>)</span>
+              </label>
+              <div class="quick-adjust-steppers">
+                <button type="button" class="stepper-btn" data-target="item-price" data-step="-50" aria-label="Decrease price by 50">-50</button>
+                <button type="button" class="stepper-btn" data-target="item-price" data-step="50" aria-label="Increase price by 50">+50</button>
+              </div>
+            </div>
+            <div class="input-control-wrap">
+              <span class="input-affix currency-symbol">$</span>
+              <input type="number" id="item-price" class="styled-input number-input highlight-on-focus" value="380" min="1" max="1000000" step="any">
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="item-price-slider" class="range-slider" min="10" max="3000" step="5" value="380">
+              <div class="range-scale">
+                <span>$10</span>
+                <span>$750</span>
+                <span>$1,500</span>
+                <span>$3,000+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B: Real Hourly Wage -->
+          <div class="form-group wage-group">
+            <div class="label-row">
+              <label for="hourly-wage" class="input-label">
+                <span>Net Hourly Wage (<span class="currency-symbol">$</span>/hr)</span>
+              </label>
+              <button type="button" id="wage-helper-toggle" class="helper-link-btn" title="Calculate from annual salary or weekly pay">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Salary Helper
+              </button>
+            </div>
+            
+            <div class="input-control-wrap">
+              <span class="input-affix currency-symbol">$</span>
+              <input type="number" id="hourly-wage" class="styled-input number-input" value="35" min="1" max="10000" step="any">
+              <span class="input-affix-right">/ hr</span>
+            </div>
+
+            <!-- Wage Helper Expandable Drawer -->
+            <div class="wage-helper-box hidden" id="wage-helper-box">
+              <div class="helper-box-inner">
+                <div class="helper-row">
+                  <div class="helper-col">
+                    <label for="helper-annual-salary" class="helper-field-label">Annual Take-Home ($)</label>
+                    <input type="number" id="helper-annual-salary" class="styled-input compact-input" placeholder="e.g. 65000">
+                  </div>
+                  <div class="helper-col">
+                    <label for="helper-weekly-hours" class="helper-field-label">Hours / Week</label>
+                    <input type="number" id="helper-weekly-hours" class="styled-input compact-input" value="40">
+                  </div>
+                </div>
+                <div class="helper-actions">
+                  <button type="button" id="apply-salary-wage-btn" class="helper-apply-btn">Apply Wage (<span id="helper-calculated-wage">$31.25</span>/hr)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="slider-wrapper">
+              <input type="range" id="hourly-wage-slider" class="range-slider" min="5" max="200" step="1" value="35">
+              <div class="range-scale">
+                <span>$5/h</span>
+                <span>$50/h</span>
+                <span>$100/h</span>
+                <span>$200/h+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section C: Usage Estimator (Calculated vs Direct) -->
+          <div class="form-group usage-section">
+            <div class="label-row">
+              <label class="input-label">
+                <span>Expected Total Uses (<span class="code-math">N<sub>total uses</sub></span>)</span>
+              </label>
+              <div class="toggle-mode-tabs" role="tablist">
+                <button type="button" class="tab-btn active" id="tab-calculator" role="tab" aria-selected="true">Estimate by Frequency</button>
+                <button type="button" class="tab-btn" id="tab-direct" role="tab" aria-selected="false">Direct Count</button>
+              </div>
+            </div>
+
+            <!-- Mode 1: Frequency Estimator -->
+            <div id="usage-frequency-mode" class="usage-mode-panel active">
+              <div class="frequency-inputs-grid">
+                <div class="freq-col">
+                  <label for="freq-count" class="sub-label">Frequency</label>
+                  <div class="freq-input-group">
+                    <input type="number" id="freq-count" class="styled-input compact-input" value="60" min="1" max="1000">
+                    <select id="freq-period" class="styled-select compact-select">
+                      <option value="daily">Times / Day</option>
+                      <option value="weekly">Times / Week</option>
+                      <option value="monthly">Times / Month</option>
+                      <option value="yearly" selected>Times / Year</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="freq-col">
+                  <label for="lifespan-years" class="sub-label">Expected Lifespan</label>
+                  <div class="freq-input-group">
+                    <input type="number" id="lifespan-years" class="styled-input compact-input" value="4" min="0.1" max="50" step="0.5">
+                    <span class="unit-tag">Years</span>
+                  </div>
+                </div>
+              </div>
+              <div class="frequency-computed-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Calculated Total: <strong id="calculated-uses-preview">240</strong> uses across lifespan</span>
+              </div>
+            </div>
+
+            <!-- Mode 2: Direct Count -->
+            <div id="usage-direct-mode" class="usage-mode-panel hidden">
+              <div class="input-control-wrap">
+                <input type="number" id="direct-uses-input" class="styled-input number-input" value="240" min="1" max="1000000">
+                <span class="input-affix-right">total lifetime uses</span>
+              </div>
+              <div class="slider-wrapper">
+                <input type="range" id="direct-uses-slider" class="range-slider" min="1" max="2000" step="1" value="240">
+                <div class="range-scale">
+                  <span>1 use</span>
+                  <span>500</span>
+                  <span>1,000</span>
+                  <span>2,000+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Row: Calculate Button & Tools -->
+          <div class="card-footer-actions">
+            <button type="button" id="calculate-btn" class="action-btn primary-btn calculate-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span id="calculate-btn-label">Calculate Labor Time</span>
+            </button>
+            <div class="secondary-actions-row">
+              <button type="button" id="save-item-btn" class="text-action-btn" title="Save current configuration to shelf">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span>Save to Shelf</span>
+              </button>
+              <button type="button" id="share-card-btn" class="text-action-btn" title="Download clean summary card">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                <span>Export Card</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Secondary Card: Realtime Results & Visual Analytics -->
+      <div class="calc-card results-card" id="primary-results-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-badge-accent">2</span>
+            <div>
+              <h2 class="card-heading">Life Energy Analysis</h2>
+              <p class="card-subheading" id="results-status-subtitle">Click calculate to reveal your labor time per use.</p>
+            </div>
+          </div>
+          <button id="inspect-formula-btn" class="formula-inspect-btn" title="Step-by-step math breakdown">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Math Steps
+          </button>
+        </div>
+
+        <!-- State 1: Awaiting Calculation Placeholder -->
+        <div class="awaiting-calc-state" id="awaiting-calc-state">
+          <div class="awaiting-icon-wrap">
+            <span class="awaiting-icon">⏳</span>
+          </div>
+          <h3 class="awaiting-title">Ready to Calculate</h3>
+          <p class="awaiting-desc">
+            Adjust your purchase details and hourly wage on the left, then click <strong class="highlight-text">"Calculate Labor Time"</strong> to reveal the true minutes of your life this purchase costs per use.
+          </p>
+          <div class="awaiting-params-pill" id="awaiting-params-pill">
+            <span id="param-preview-name">Designer Wool Coat</span> • 
+            <span id="param-preview-price">$380</span> • 
+            <span id="param-preview-wage">$35/hr</span>
+          </div>
+        </div>
+
+        <!-- State 2: Revealed Calculation Results -->
+        <div class="revealed-results-wrap hidden" id="revealed-results-wrap">
+          <!-- Main Hero Metric: Labor Time Per Use in Minutes -->
+          <div class="hero-result-box">
+            <div class="result-label-row">
+              <span class="result-metric-label">Labor Time Per Use</span>
+              <span class="verdict-tag" id="verdict-tag">High Utility</span>
+            </div>
+
+            <div class="main-metric-display">
+              <div class="metric-number-wrap">
+                <span class="primary-number" id="result-minutes">2.71</span>
+                <span class="primary-unit">minutes</span>
+              </div>
+              <div class="humanized-time-label" id="result-humanized">
+                ≈ 2 min 43 sec of work per use
+              </div>
+            </div>
+
+            <!-- Visual Progress & Perspective Meter -->
+            <div class="perspective-meter-wrap">
+              <div class="meter-bar-container">
+                <div class="meter-bar-fill" id="meter-bar-fill" style="width: 15%;"></div>
+                <!-- Benchmark markers -->
+                <div class="meter-marker" style="left: 10%;" title="1 Min (Quick breath)"></div>
+                <div class="meter-marker" style="left: 30%;" title="5 Min (Coffee break)"></div>
+                <div class="meter-marker" style="left: 60%;" title="15 Min (Short meeting)"></div>
+              </div>
+              <div class="meter-benchmarks">
+                <span>0m</span>
+                <span>1 min</span>
+                <span>5 min</span>
+                <span>15 min+</span>
+              </div>
+            </div>
+
+            <div class="perspective-callout" id="perspective-callout">
+              <span class="callout-icon">💡</span>
+              <span class="callout-text" id="perspective-text">Every time you wear this coat, you exchange <strong>2.7 minutes of work</strong> to enjoy it.</span>
+            </div>
+          </div>
+
+          <!-- Formula Components Grid Breakdown -->
+          <div class="breakdown-grid">
+            
+            <!-- Component 1: Life Energy Hours -->
+            <div class="metric-card">
+              <div class="metric-card-header">
+                <span class="metric-icon">⏳</span>
+                <span class="metric-title">Life Energy Cost</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-large-val" id="result-life-hours">10.86</span>
+                <span class="metric-sub-val">hours</span>
+              </div>
+              <p class="metric-explainer" id="result-workdays-equiv">
+                Equivalent to <strong>1.36 full work days</strong> (at 8h/day).
+              </p>
+            </div>
+
+            <!-- Component 2: Monetary Cost Per Use -->
+            <div class="metric-card">
+              <div class="metric-card-header">
+                <span class="metric-icon">🏷️</span>
+                <span class="metric-title">Financial / Use</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-large-val" id="result-cost-per-use">$1.58</span>
+                <span class="metric-sub-val">/ use</span>
+              </div>
+              <p class="metric-explainer">
+                Based on <strong id="result-total-uses-display">240</strong> total uses.
+              </p>
+            </div>
+
+            <!-- Component 3: Labor Efficiency Index -->
+            <div class="metric-card">
+              <div class="metric-card-header">
+                <span class="metric-icon">🎯</span>
+                <span class="metric-title">Joy / Labor Score</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-large-val" id="result-efficiency-ratio">92%</span>
+                <span class="metric-sub-val">score</span>
+              </div>
+              <p class="metric-explainer" id="result-utility-desc">
+                High utility relative to time spent.
+              </p>
+            </div>
+
+            <!-- Component 4: Break-Even Milestone -->
+            <div class="metric-card">
+              <div class="metric-card-header">
+                <span class="metric-icon">🏁</span>
+                <span class="metric-title">&lt;1 Min Break-Even</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-large-val" id="result-breakeven-uses">652</span>
+                <span class="metric-sub-val">uses</span>
+              </div>
+              <p class="metric-explainer" id="result-breakeven-desc">
+                Reach &lt;1 min of labor with 412 more uses.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Formula Live Math Box -->
+          <div class="formula-box">
+            <div class="formula-box-header">
+              <span class="formula-box-title">Applied Formula Breakdown</span>
+            </div>
+            <div class="formula-math-display">
+              <div class="math-fraction-wrap">
+                <span class="math-term">Labor Time</span>
+                <span class="math-operator">=</span>
+                <div class="fraction">
+                  <span class="numerator" id="math-numerator">10.86 hrs (Life Energy)</span>
+                  <span class="fraction-line"></span>
+                  <span class="denominator" id="math-denominator">240 uses (N<sub>total</sub>)</span>
+                </div>
+                <span class="math-operator">×</span>
+                <span class="math-term">60</span>
+                <span class="math-operator">=</span>
+                <span class="math-final-result" id="math-result">2.71 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Comparison Drawer / Workspace (Hidden by default, toggled via header button) -->
+    <section id="compare-workspace" class="compare-section hidden">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Side-by-Side Comparison</h2>
+          <p class="section-subtitle">Compare two purchase options (e.g. Budget option vs Premium / Buy It For Life item).</p>
+        </div>
+        <button id="close-compare-btn" class="header-btn secondary-btn">Exit Comparison</button>
+      </div>
+
+      <div class="comparison-cards-grid">
+        <!-- Item A Summary -->
+        <div class="compare-card item-a-card">
+          <div class="compare-card-tag">Option A</div>
+          <h3 class="compare-item-title" id="compare-name-a">Designer Wool Coat</h3>
+          <div class="compare-metric-row">
+            <div class="c-metric">
+              <span class="c-label">Price</span>
+              <span class="c-val" id="compare-price-a">$380</span>
+            </div>
+            <div class="c-metric">
+              <span class="c-label">Total Uses</span>
+              <span class="c-val" id="compare-uses-a">240</span>
+            </div>
+            <div class="c-metric primary-c-metric">
+              <span class="c-label">Labor Time / Use</span>
+              <span class="c-val highlight" id="compare-time-a">2.71 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VS Badge -->
+        <div class="compare-vs-badge">VS</div>
+
+        <!-- Item B Config & Result -->
+        <div class="compare-card item-b-card">
+          <div class="compare-card-tag">Option B</div>
+          <div class="compare-b-inputs">
+            <input type="text" id="compare-b-name" class="styled-input compact-input" value="Fast Fashion Coat">
+            <div class="compare-b-row">
+              <div class="c-input-col">
+                <label for="compare-b-price" class="helper-field-label">Price (<span class="currency-symbol">$</span>)</label>
+                <input type="number" id="compare-b-price" class="styled-input compact-input" value="95">
+              </div>
+              <div class="c-input-col">
+                <label for="compare-b-uses" class="helper-field-label">Lifetime Uses</label>
+                <input type="number" id="compare-b-uses" class="styled-input compact-input" value="30">
+              </div>
+            </div>
+          </div>
+          <div class="compare-metric-row">
+            <div class="c-metric">
+              <span class="c-label">Financial / Use</span>
+              <span class="c-val" id="compare-cost-b">$3.17</span>
+            </div>
+            <div class="c-metric primary-c-metric">
+              <span class="c-label">Labor Time / Use</span>
+              <span class="c-val highlight-danger" id="compare-time-b">5.43 min</span>
+            </div>
+          </div>
+          <div class="compare-verdict-banner" id="compare-verdict">
+            <strong>Option A</strong> costs <strong>50% less life energy per wear</strong> despite higher upfront price!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formula Deep Dive & Educational Walkthrough -->
+    <section class="deep-dive-section">
+      <div class="deep-dive-card">
+        <div class="deep-dive-header">
+          <div class="dd-icon">💡</div>
+          <div>
+            <h3 class="dd-title">The Philosophy of "Life Energy"</h3>
+            <p class="dd-sub">Based on the foundational concept from Vicki Robin & Joe Dominguez's <em>Your Money or Your Life</em>.</p>
+          </div>
+        </div>
+        <div class="deep-dive-grid">
+          <div class="dd-column">
+            <h4>1. What is Life Energy?</h4>
+            <p>
+              Money is something you choose to trade your finite life energy for. When you work, you aren't just selling hours; you are selling irreplaceable pieces of your life.
+            </p>
+          </div>
+          <div class="dd-column">
+            <h4>2. Life Energy Cost (Hours)</h4>
+            <p>
+              Calculated as: <code class="code-math">Price ÷ Real Hourly Wage</code>. An item costing $350 at a $35/hr wage requires 10 hours of focused labor.
+            </p>
+          </div>
+          <div class="dd-column">
+            <h4>3. Labor Time Per Use (Minutes)</h4>
+            <p>
+              Calculated as: <code class="code-math">(Life Energy Hours ÷ Total Uses) × 60</code>. A $1,000 tool used 1,000 times only costs you 1.7 minutes of work per use, making it high-efficiency life energy!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Saved Purchases Drawer / Modal Shelf -->
+  <div class="shelf-drawer" id="shelf-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="shelf-backdrop"></div>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <h3 class="drawer-title">Saved Purchases</h3>
+        </div>
+        <button id="close-shelf-btn" class="header-btn icon-btn" aria-label="Close shelf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="shelf-list" id="shelf-items-list">
+        <!-- Dynamic items rendered here -->
+        <div class="empty-shelf-state" id="empty-shelf-message">
+          <p class="empty-emoji">📦</p>
+          <p class="empty-text">No purchases saved to shelf yet.</p>
+          <p class="empty-sub">Click "Save to Shelf" on any item to compare and track lifetime energy costs.</p>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="clear-all-shelf-btn" class="text-btn danger-text-btn">Clear All</button>
+        <button id="export-shelf-json-btn" class="header-btn secondary-btn">Export Data (JSON)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Exporting Clean Shareable Cards -->
+  <canvas id="export-canvas" width="800" height="480" style="display:none;"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
