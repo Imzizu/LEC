@@ -256,6 +256,18 @@
     // 5. Workdays equivalent (8-hour workdays)
     const workdaysEquiv = lifeEnergyHours / 8;
 
+    // 6. Verdict summary
+    let verdict = { label: 'High Utility', isWarning: false, isDanger: false };
+    if (laborTimePerUseMinutes <= 1.0) {
+      verdict = { label: 'Micro-Labor', isWarning: false, isDanger: false };
+    } else if (laborTimePerUseMinutes <= 5.0) {
+      verdict = { label: 'Moderate Cost', isWarning: false, isDanger: false };
+    } else if (laborTimePerUseMinutes <= 20.0) {
+      verdict = { label: 'Significant Labor', isWarning: true, isDanger: false };
+    } else {
+      verdict = { label: 'High Burden', isWarning: false, isDanger: true };
+    }
+
     return {
       price,
       wage,
@@ -264,7 +276,8 @@
       laborTimePerUseMinutes,
       financialCostPerUse,
       breakEvenUses,
-      workdaysEquiv
+      workdaysEquiv,
+      verdict
     };
   }
 
@@ -385,6 +398,16 @@
     // 5. Update Comparison if active
     if (state.compareActive) {
       updateComparisonUI(metrics);
+    }
+
+    // 6. Smooth scroll to results on mobile viewports so output is immediately visible
+    if (animate && window.innerWidth < 960) {
+      setTimeout(() => {
+        const resultsCard = document.getElementById('primary-results-card');
+        if (resultsCard) {
+          resultsCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 100);
     }
   }
 
@@ -757,6 +780,22 @@
 
     if (elements.themeSelect && elements.themeSelect.value !== themeName) {
       elements.themeSelect.value = themeName;
+    }
+
+    const themeColors = {
+      'dark': '#090c10',
+      'light': '#fcfcfd',
+      'neo-brutalism': '#fffdf5',
+      'cyberpunk': '#0b0217',
+      'terminal': '#020703',
+      'nordic': '#0b1320',
+      'sunset': '#150a21',
+      'forest': '#05130a',
+      'parchment': '#f5efeb'
+    };
+    const metaThemeColor = document.getElementById('meta-theme-color');
+    if (metaThemeColor && themeColors[themeName]) {
+      metaThemeColor.setAttribute('content', themeColors[themeName]);
     }
 
     showToast(`Switched theme to ${getThemeDisplayName(themeName)}`);
